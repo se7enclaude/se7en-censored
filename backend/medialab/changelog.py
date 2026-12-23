@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 CHANGES: dict[str, dict[str, list[str]]] = {
+    "1.7.1": {
+        "fr": ["Corrigé : la manette n'agit plus dans se7en Censored quand sa fenêtre n'est pas au premier plan (dans un jeu, par exemple). Un bouton déjà enfoncé quand tu reviens dans l'appli est ignoré jusqu'à ce que tu le relâches."],
+        "en": ["Fixed: the controller no longer acts in se7en Censored when its window is not in the foreground (in a game, for example). A button already held when you come back is ignored until you release it."],
+    },
     "1.7.0": {
         "fr": ["Nouvelle interface façon console, dans la famille de Seventh OS : nuit graphite, halo rose, boutons en relief, gros titres, et l'élément choisi qui s'agrandit et s'éclaire.",
                "Jouable à la manette : la croix pour se déplacer, A pour valider, B pour revenir ou fermer, LB / RB pour changer d'onglet. Au clavier, Ctrl + Page préc. / Page suiv. change aussi d'onglet.",

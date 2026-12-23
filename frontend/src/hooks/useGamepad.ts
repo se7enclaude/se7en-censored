@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PadButton, newPadState, padStep } from "../lib/padStep";
 import { Page, useApp } from "../store/app";
 
 /* Manette (API Gamepad), comme la console Seventh OS : croix ou stick gauche pour passer d'un élément à
@@ -8,7 +9,6 @@ import { Page, useApp } from "../store/app";
 
 export const TAB_ORDER: Page[] = ["censor", "queue", "history"];
 
-type PadButton = "A" | "B" | "LB" | "RB" | "up" | "down" | "left" | "right";
 const PAD_BTN: Record<number, PadButton> = { 0: "A", 1: "B", 4: "LB", 5: "RB", 12: "up", 13: "down", 14: "left", 15: "right" };
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"]), [role="button"], [role="switch"]';
 
@@ -112,21 +112,22 @@ function press(btn: PadButton) {
   move(btn);
 }
 
+const inForeground = () => document.visibilityState === "visible" && document.hasFocus();
+
 /** Polls the gamepads while one is connected; returns true while a pad is there. */
 export function useGamepad(): boolean {
   const [connected, setConnected] = useState(false);
   useEffect(() => {
     if (!("getGamepads" in navigator)) return;
     let timer = 0;
-    let prev: Partial<Record<PadButton, boolean>> = {};
-    const next: Partial<Record<PadButton, number>> = {};
+    const state = newPadState();
     const seen = new Set<number>();
     const poll = () => {
-      const now = performance.now();
       const cur: Partial<Record<PadButton, boolean>> = {};
+      let fresh = false;
       for (const g of navigator.getGamepads()) {
         if (!g || g.mapping !== "standard") continue;
-        const fresh = !seen.has(g.index);
+        if (!seen.has(g.index)) fresh = true;
         seen.add(g.index);
         for (const [i, name] of Object.entries(PAD_BTN)) if (g.buttons[Number(i)]?.pressed) cur[name] = true;
         const x = g.axes[0] || 0, y = g.axes[1] || 0;
@@ -134,19 +135,8 @@ export function useGamepad(): boolean {
         if (x > 0.6) cur.right = true;
         if (y < -0.6) cur.up = true;
         if (y > 0.6) cur.down = true;
-        if (fresh) Object.assign(prev, cur);
       }
-      for (const name of Object.keys(cur) as PadButton[]) {
-        const dir = name === "up" || name === "down" || name === "left" || name === "right";
-        if (!prev[name]) {
-          press(name);
-          next[name] = now + 380;
-        } else if (dir && now >= (next[name] ?? 0)) {
-          press(name);
-          next[name] = now + 130;
-        }
-      }
-      prev = cur;
+      padStep(state, cur, performance.now(), inForeground(), fresh).forEach(press);
     };
     const onConnect = () => {
       setConnected(true);
