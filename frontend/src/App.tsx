@@ -4,6 +4,8 @@ import { DropOverlay } from "./components/DropOverlay";
 import { SetupBanner } from "./components/SetupBanner";
 import { Splash } from "./components/Splash";
 import { Toasts } from "./components/Toasts";
+import { HintsBar } from "./components/HintsBar";
+import { useGamepad } from "./hooks/useGamepad";
 import { TopBar, Wordmark } from "./components/TopBar";
 import { Button, Modal } from "./components/ui";
 import { SHORTCUTS, useGlobalShortcuts } from "./hooks/useShortcuts";
@@ -47,6 +49,10 @@ export function App() {
   const [splash, setSplash] = useState(splashEnabled);
   const openHelp = useCallback(() => setHelp(true), []);
   useGlobalShortcuts(openHelp);
+  const pad = useGamepad();
+  useEffect(() => {
+    if (pad) useApp.getState().toast({ kind: "info", title: t("hints.padToast") });
+  }, [pad]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     bootstrap();
@@ -56,9 +62,9 @@ export function App() {
   useEffect(() => {
     const g = settings?.general;
     if (!g) return;
+    // interface console (Seventh OS) : toujours sombre, quel que soit l'ancien choix de thème enregistré
     const apply = () => {
-      const dark = g.theme === "dark" || (g.theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.documentElement.dataset.theme = "dark";
     };
     apply();
     document.documentElement.dataset.motion = g.reduce_motion ? "reduced" : "full";
@@ -152,6 +158,7 @@ export function App() {
             );
           })}
         </main>
+        <HintsBar pad={pad} onHelp={openHelp} />
         <Toasts />
         <DropOverlay />
         <Modal open={help} onClose={() => setHelp(false)} eyebrow="se7en" title={t("shortcuts.title")}>

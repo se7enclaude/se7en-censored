@@ -2,6 +2,16 @@
 from __future__ import annotations
 
 CHANGES: dict[str, dict[str, list[str]]] = {
+    "1.7.0": {
+        "fr": ["Nouvelle interface façon console, dans la famille de Seventh OS : nuit graphite, halo rose, boutons en relief, gros titres, et l'élément choisi qui s'agrandit et s'éclaire.",
+               "Jouable à la manette : la croix pour se déplacer, A pour valider, B pour revenir ou fermer, LB / RB pour changer d'onglet. Au clavier, Ctrl + Page préc. / Page suiv. change aussi d'onglet.",
+               "Une barre en bas rappelle les touches, une horloge en haut ; tout est plus fluide (plus d'effets de flou coûteux derrière l'interface).",
+               "L'interface est toujours sombre, comme la console : le choix du thème clair disparaît des réglages."],
+        "en": ["New console-style interface, in the Seventh OS family: graphite night, pink glow, raised buttons, big titles, and the selected item grows and lights up.",
+               "Controller support: D-pad to move, A to select, B to go back or close, LB / RB to switch tabs. On the keyboard, Ctrl + Page Up / Page Down also switches tabs.",
+               "A bottom bar shows the keys, a clock sits at the top; everything is smoother (no more costly blur effects behind the interface).",
+               "The interface is always dark, like the console: the light theme choice is gone from the settings."],
+    },
     "1.6.0": {
         "fr": ["Reconnaissance plus juste : bien moins de fausses alertes (torses d'hommes, soutiens-gorge, zones isolées peu sûres), sans rien réanalyser : rouvre simplement ton projet.",
                "Reconnaissance plus complète : une zone que le détecteur voit faiblement mais que la 2e vérification confirme est floutée, chaque zone commence dès sa toute première image, et une zone perdue un instant dans le même plan ne fait plus clignoter le flou.",

@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { ShieldCheck, History, ListOrdered, ScrollText, Settings as SettingsIcon } from "lucide-react";
-import { ReactNode, useMemo } from "react";
+import { ReactNode, useEffect, useMemo, useState } from "react";
 import { useT } from "../i18n";
 import { Page, useApp } from "../store/app";
 import { Button } from "./ui";
@@ -9,6 +9,23 @@ export function Wordmark({ size = 26, onClick }: { size?: number; onClick?: () =
   return (
     <span className="wordmark" style={{ fontSize: size }} onClick={onClick} role={onClick ? "button" : undefined} title={onClick ? "se7en" : undefined}>
       se<span className="seven">7</span>en<span className="wordmark-sub"> censored</span>
+    </span>
+  );
+}
+
+/** Console clock (time + short date), refreshed every 15 s. */
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 15000);
+    return () => window.clearInterval(id);
+  }, []);
+  const time = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const date = now.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+  return (
+    <span className="topbar-clock" aria-hidden>
+      <b>{time}</b>
+      <small>{date}</small>
     </span>
   );
 }
@@ -43,25 +60,28 @@ export function TopBar({ onLogo }: { onLogo: () => void }) {
     ? `${gpu.name}\n${gpu.utilization ?? "—"}% · ${gpu.temperature ?? "—"}°C · VRAM ${gpu.vram_used_mb != null ? (gpu.vram_used_mb / 1024).toFixed(1) : "—"} / ${((gpu.vram_total_mb ?? 0) / 1024).toFixed(0)} GB`
     : undefined;
 
-  // Glass pills (Studio Glass): brand pill + navigation pill on the left, status + round buttons on the right.
-  // On the home screen these two clusters sit in the notches of the red hero, which measures them.
+  // Console system bar (Seventh OS): power LED + wordmark, the tabs between their LB / RB keys,
+  // then the engine status, the logs / settings buttons and the clock.
   return (
     <header className="topbar">
       <div className="topbar-l">
         <button className="brand-pill glass" onClick={onLogo} title="se7en">
+          <span className="power" aria-hidden />
           <Wordmark size={22} />
         </button>
         <nav className="navpills glass">
+          <span className="key" aria-hidden>LB</span>
           {TABS.map((tab) => {
             const on = page === tab.id;
             return (
-              <button key={tab.id} className={clsx("navpill", on && "on")} onClick={() => setPage(tab.id)} data-tip={on ? undefined : t(tab.key)} aria-current={on ? "page" : undefined}>
+              <button key={tab.id} className={clsx("navpill", on && "on")} onClick={() => setPage(tab.id)} aria-current={on ? "page" : undefined}>
                 {tab.icon}
-                {on && <span className="navpill-label">{t(tab.key)}</span>}
+                <span className="navpill-label">{t(tab.key)}</span>
                 {tab.id === "queue" && active > 0 && <span className="tab-badge">{active}</span>}
               </button>
             );
           })}
+          <span className="key" aria-hidden>RB</span>
         </nav>
       </div>
       <div className="spacer" />
@@ -73,6 +93,8 @@ export function TopBar({ onLogo }: { onLogo: () => void }) {
         </span>
         <Button iconOnly size="sm" className="disc" icon={<ScrollText size={16} />} tip={t("nav.logs")} active={page === "logs"} onClick={() => setPage("logs")} />
         <Button iconOnly size="sm" className="disc" icon={<SettingsIcon size={16} />} tip={t("nav.settings")} active={page === "settings"} onClick={() => setPage("settings")} />
+        <span className="sep" aria-hidden />
+        <Clock />
       </div>
     </header>
   );

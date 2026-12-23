@@ -16,7 +16,7 @@ import {
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { api } from "../api/client";
 import type { Settings, UpdateState } from "../api/types";
-import { Button, Modal, Notice, PageHead, Progress, Segmented, Switch } from "../components/ui";
+import { Button, Modal, Notice, PageHead, Progress, Switch } from "../components/ui";
 import { useT } from "../i18n";
 import { bytes, relative } from "../lib/format";
 import { play } from "../lib/sounds";
@@ -138,9 +138,7 @@ function General({ s, upd }: SP) {
   const g = s.general;
   return (
     <>
-      <Row title={t("set.theme")}>
-        <Segmented value={g.theme} onChange={(v) => upd({ general: { theme: v } })} full options={[{ value: "dark", label: t("set.dark") }, { value: "light", label: t("set.light") }, { value: "system", label: t("set.system") }]} />
-      </Row>
+      {/* interface console : toujours sombre, comme Seventh OS (plus de choix de thème) */}
       <Row title={t("set.notifications")} desc={t("set.notificationsDesc")}>
         <Switch checked={g.notifications} onChange={(v) => upd({ general: { notifications: v } })} />
       </Row>

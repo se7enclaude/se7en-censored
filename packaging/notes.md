@@ -1,13 +1,11 @@
-## se7en Censored 1.6.0
+## se7en Censored 1.7.0 — Nouvelle interface façon console
 
-- **Reconnaissance plus juste** : bien moins de fausses alertes (torses d'hommes, soutiens-gorge, zones isolées peu sûres). Rien à réanalyser : rouvre ton projet.
-- **Reconnaissance plus complète** : une zone vue faiblement par le détecteur mais confirmée par la 2e vérification est floutée, chaque zone commence dès sa première image, et le flou ne clignote plus quand une zone est perdue un instant.
-- **Liste des zones** : confiance de l'IA affichée, bouton « Tout valider ».
-- **Corrigé** : retirer ou valider une zone ne touche plus sa voisine de la même classe ; « Flouter à nouveau » restaure la bonne zone.
-- **Corrigé** : zones et flou toujours pile sur l'image (fenêtre basse, vidéo verticale, plein écran) ; plus de retour à l'image 0 quand l'aperçu est prêt.
-- **Corrigé** : « Analyser toute la vidéo » n'analysait que les passages ; zone perdue pendant un suivi ; touche X ; passages en double.
+- **Nouvelle interface façon console**, dans la famille de Seventh OS : nuit graphite, halo rose, boutons en relief, gros titres, et l'élément choisi qui s'agrandit et s'éclaire.
+- **Jouable à la manette** : la croix pour se déplacer, A pour valider, B pour revenir ou fermer, LB / RB pour changer d'onglet. Au clavier, Ctrl + Page préc. / Page suiv. change aussi d'onglet.
+- **Barre des touches** en bas, **horloge** en haut ; tout est plus fluide (plus d'effets de flou coûteux derrière l'interface).
+- L'interface est toujours sombre, comme la console : le choix du thème clair disparaît des réglages.
 
-Tes projets et tes réglages sont gardés.
+Rien ne change dans la reconnaissance ni dans l'export. Tes projets et tes réglages sont gardés.
 
 ## Installation
 Installe ou mets à jour depuis **Seventh OS**, ou télécharge le setup ci-dessous.

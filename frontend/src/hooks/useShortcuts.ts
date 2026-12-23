@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { Page, useApp } from "../store/app";
+import { stepTab } from "./useGamepad";
 
 export const SHORTCUTS: { keys: string; key: string }[] = [
   { keys: "Ctrl + 1, 2, 3", key: "shortcuts.nav" },
+  { keys: "Ctrl + Page préc. / suiv.  (LB / RB)", key: "shortcuts.tabs" },
   { keys: "Ctrl + ,", key: "shortcuts.settings" },
   { keys: "Ctrl + L", key: "shortcuts.logs" },
   { keys: "Espace", key: "shortcuts.censor.play" },
@@ -35,6 +37,10 @@ export function useGlobalShortcuts(openHelp: () => void) {
           if (!target) return;
           e.preventDefault();
           setPage(target);
+        } else if (e.key === "PageUp" || e.key === "PageDown") {
+          // LB / RB de la manette, au clavier
+          e.preventDefault();
+          stepTab(e.key === "PageDown");
         } else if (e.key === ",") {
           e.preventDefault();
           setPage("settings");
